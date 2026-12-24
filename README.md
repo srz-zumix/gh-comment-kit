@@ -33,16 +33,18 @@ For details, see [Songmu/skillsmith](https://github.com/Songmu/skillsmith).
 #### List comments for an issue or pull request
 
 ```sh
-gh comment-kit list <target> [--repo <owner/repo>] [--json <fields>]
+gh comment-kit list <target> [--repo <owner/repo>] [--format <json|markdown|md>]
 ```
 
 List all comments for the specified issue or pull request.
 `<target>` accepts an issue/PR number, URL, or branch name.
 
+For example, `gh comment-kit list 123 --format markdown` prints a Markdown table.
+
 | Flag | Short | Default | Description |
 | ---- | ----- | ------- | ----------- |
+| `--format` | | Text table | Use `markdown` (or `md`) for a Markdown table, or `json` for JSON output |
 | `--repo` | `-R` | (current repo) | Repository in the format `owner/repo` |
-| `--json` | | | Output as JSON with specified fields |
 
 ---
 
@@ -80,17 +82,19 @@ If the comment body exceeds GitHub's size limit (65,536 characters), it is autom
 #### List trackable comments for a pull request
 
 ```sh
-gh comment-kit review list <target> [--group <group>] [--repo <owner/repo>] [--json <fields>]
+gh comment-kit review list <target> [--group <group>] [--repo <owner/repo>] [--format <json|markdown|md>]
 ```
 
 List comments that were posted with `gh comment-kit review comment` for the specified pull request.
 `<target>` accepts a PR number, URL, or branch name.
 
+For example, `gh comment-kit review list 123 --format markdown` prints a Markdown table.
+
 | Flag | Short | Default | Description |
 | ---- | ----- | ------- | ----------- |
+| `--format` | | Text table | Use `markdown` (or `md`) for a Markdown table, or `json` for JSON output |
 | `--group` | `-g` | `""` (all groups) | Filter by comment group identifier |
 | `--repo` | `-R` | (current repo) | Repository in the format `owner/repo` |
-| `--json` | | | Output as JSON with specified fields |
 
 #### Hide trackable comments on a pull request
 

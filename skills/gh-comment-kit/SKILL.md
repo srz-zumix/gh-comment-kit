@@ -56,7 +56,8 @@ Common per-command flags:
 | Flag | Short | Description |
 | --- | --- | --- |
 | `--repo` | `-R` | Repository in the format `owner/repo` (defaults to the current repo) |
-| `--json` | | Output as JSON with the specified fields |
+
+`list` and `review list` default to a text table. Use `--format markdown` (or `--format md`) for a Markdown table, or `--format json` for JSON output.
 
 `<target>` arguments accept an issue/PR number, URL, or branch name (the latter resolves to the open PR for that branch).
 
@@ -80,7 +81,10 @@ gh comment-kit list https://github.com/owner/repo/pull/123
 gh comment-kit list my-feature-branch
 
 # JSON output
-gh comment-kit list <target> --json id,user,body,createdAt
+gh comment-kit list 123 --format json
+
+# Markdown table
+gh comment-kit list 123 --format markdown
 ```
 
 Lists every comment on the target issue or pull request (not limited to gh-comment-kit-tracked comments).
@@ -145,7 +149,10 @@ gh comment-kit review list <target>
 gh comment-kit review list <target> --group ci-build
 
 # JSON output
-gh comment-kit review list <target> --json id,group,body,url
+gh comment-kit review list 123 --format json
+
+# Markdown table
+gh comment-kit review list 123 --format markdown
 ```
 
 Lists only comments that contain `gh-comment-kit` metadata. Use this to inspect what previous runs posted before deciding to update/hide/resolve.
@@ -214,7 +221,7 @@ gh comment-kit review hide "$PR" --group ci-status --reason RESOLVED
 ### Inspect tracked comments before acting
 
 ```bash
-gh comment-kit review list "$PR" --group ci-status --json id,body,url
+gh comment-kit review list "$PR" --group ci-status --format json
 ```
 
 ---
