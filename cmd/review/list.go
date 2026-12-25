@@ -3,19 +3,15 @@ package review
 import (
 	"fmt"
 
-	"github.com/cli/cli/v2/pkg/cmdutil"
 	"github.com/spf13/cobra"
 	"github.com/srz-zumix/gh-comment-kit/reviewer"
+	"github.com/srz-zumix/go-gh-extension/pkg/cmdflags"
 	"github.com/srz-zumix/go-gh-extension/pkg/parser"
 	"github.com/srz-zumix/go-gh-extension/pkg/render"
 )
 
-type ListOptions struct {
-	Exporter cmdutil.Exporter
-}
-
 func NewListCmd() *cobra.Command {
-	opts := &ListOptions{}
+	var opts render.RendererOptions
 	var repo string
 	var group string
 	cmd := &cobra.Command{
@@ -40,13 +36,13 @@ func NewListCmd() *cobra.Command {
 				return fmt.Errorf("failed to list comments: %w", err)
 			}
 
-			renderer := render.NewRenderer(opts.Exporter)
+			renderer := render.NewRenderer(opts)
 			return renderer.RenderCommentDefault(comments.GetAllComments())
 		},
 	}
 	f := cmd.Flags()
 	f.StringVarP(&group, "group", "g", "", "comment group")
 	f.StringVarP(&repo, "repo", "R", "", "Repository in the format 'owner/repo'")
-	cmdutil.AddFormatFlags(cmd, &opts.Exporter)
+	cmdflags.AddRendererFormatFlags(cmd, &opts)
 	return cmd
 }
